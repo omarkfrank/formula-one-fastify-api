@@ -1,0 +1,248 @@
+### =========================================================
+### Formula One Fastify API
+### Manual requests for local development
+###
+### Base URL:
+### http://localhost:3333
+###
+### Observação:
+### Como o projeto usa repositórios in-memory nesta fase,
+### os dados são perdidos sempre que o servidor reinicia.
+### =========================================================
+
+
+### =========================================================
+### HEALTH
+### =========================================================
+
+### Health Check
+GET http://localhost:3333/api/v1/health
+
+
+### =========================================================
+### TEAMS
+### =========================================================
+
+### Create Team - McLaren
+POST http://localhost:3333/api/v1/teams
+Content-Type: application/json
+
+{
+  "name": "McLaren Formula 1 Team",
+  "country": "United Kingdom",
+  "engineSupplier": "Mercedes"
+}
+
+
+### Create Team - Ferrari
+POST http://localhost:3333/api/v1/teams
+Content-Type: application/json
+
+{
+  "name": "Scuderia Ferrari",
+  "country": "Italy",
+  "engineSupplier": "Ferrari"
+}
+
+
+### List Teams
+GET http://localhost:3333/api/v1/teams
+
+
+### Get Team By ID
+### Troque o valor abaixo pelo id retornado no create team.
+GET http://localhost:3333/api/v1/teams/COLE-O-ID-DA-EQUIPE-AQUI
+
+
+### Update Team
+### Troque o valor abaixo pelo id retornado no create team.
+PUT http://localhost:3333/api/v1/teams/COLE-O-ID-DA-EQUIPE-AQUI
+Content-Type: application/json
+
+{
+  "name": "McLaren Formula 1 Team",
+  "country": "United Kingdom",
+  "engineSupplier": "Mercedes",
+  "active": true
+}
+
+
+### Delete Team
+### Troque o valor abaixo pelo id retornado no create team.
+DELETE http://localhost:3333/api/v1/teams/COLE-O-ID-DA-EQUIPE-AQUI
+
+
+### =========================================================
+### DRIVERS
+### =========================================================
+
+### Create Driver - Lando Norris
+### Antes de executar, crie uma equipe e cole o teamId correto.
+POST http://localhost:3333/api/v1/drivers
+Content-Type: application/json
+
+{
+  "name": "Lando Norris",
+  "number": 4,
+  "nationality": "British",
+  "teamId": "COLE-O-ID-DA-EQUIPE-AQUI"
+}
+
+
+### Create Driver - Oscar Piastri
+### Antes de executar, crie uma equipe e cole o teamId correto.
+POST http://localhost:3333/api/v1/drivers
+Content-Type: application/json
+
+{
+  "name": "Oscar Piastri",
+  "number": 81,
+  "nationality": "Australian",
+  "teamId": "COLE-O-ID-DA-EQUIPE-AQUI"
+}
+
+
+### List Drivers
+GET http://localhost:3333/api/v1/drivers
+
+
+### Get Driver By ID
+### Troque o valor abaixo pelo id retornado no create driver.
+GET http://localhost:3333/api/v1/drivers/COLE-O-ID-DO-PILOTO-AQUI
+
+
+### Update Driver
+### Troque o valor abaixo pelo id retornado no create driver.
+PUT http://localhost:3333/api/v1/drivers/COLE-O-ID-DO-PILOTO-AQUI
+Content-Type: application/json
+
+{
+  "name": "Lando Norris",
+  "number": 4,
+  "nationality": "United Kingdom",
+  "active": true
+}
+
+
+### Delete Driver
+### Troque o valor abaixo pelo id retornado no create driver.
+DELETE http://localhost:3333/api/v1/drivers/COLE-O-ID-DO-PILOTO-AQUI
+
+
+### =========================================================
+### RACES
+### =========================================================
+
+### Create Race - Brazilian Grand Prix
+POST http://localhost:3333/api/v1/races
+Content-Type: application/json
+
+{
+  "name": "Brazilian Grand Prix",
+  "circuit": "Interlagos",
+  "country": "Brazil",
+  "season": 2026,
+  "round": 21,
+  "date": "2026-11-08T17:00:00.000Z"
+}
+
+
+### Create Race - Monaco Grand Prix
+POST http://localhost:3333/api/v1/races
+Content-Type: application/json
+
+{
+  "name": "Monaco Grand Prix",
+  "circuit": "Circuit de Monaco",
+  "country": "Monaco",
+  "season": 2026,
+  "round": 8,
+  "date": "2026-05-24T13:00:00.000Z"
+}
+
+
+### List Races
+GET http://localhost:3333/api/v1/races
+
+
+### Get Race By ID
+### Troque o valor abaixo pelo id retornado no create race.
+GET http://localhost:3333/api/v1/races/COLE-O-ID-DA-CORRIDA-AQUI
+
+
+### Update Race
+### Troque o valor abaixo pelo id retornado no create race.
+PUT http://localhost:3333/api/v1/races/COLE-O-ID-DA-CORRIDA-AQUI
+Content-Type: application/json
+
+{
+  "name": "São Paulo Grand Prix",
+  "circuit": "Autódromo José Carlos Pace",
+  "country": "Brazil",
+  "season": 2026,
+  "round": 21,
+  "date": "2026-11-08T17:00:00.000Z",
+  "active": true
+}
+
+
+### Delete Race
+### Troque o valor abaixo pelo id retornado no create race.
+DELETE http://localhost:3333/api/v1/races/COLE-O-ID-DA-CORRIDA-AQUI
+
+
+### =========================================================
+### BUSINESS RULE TESTS
+### =========================================================
+
+### Error - Create duplicated team
+### Execute duas vezes para validar erro 409.
+POST http://localhost:3333/api/v1/teams
+Content-Type: application/json
+
+{
+  "name": "Scuderia Ferrari",
+  "country": "Italy",
+  "engineSupplier": "Ferrari"
+}
+
+
+### Error - Create duplicated race by season and round
+### Execute duas vezes para validar erro 409.
+POST http://localhost:3333/api/v1/races
+Content-Type: application/json
+
+{
+  "name": "Brazilian Grand Prix",
+  "circuit": "Interlagos",
+  "country": "Brazil",
+  "season": 2026,
+  "round": 21,
+  "date": "2026-11-08T17:00:00.000Z"
+}
+
+
+### Error - Create driver with invalid teamId
+### Deve retornar 404 Team not found.
+POST http://localhost:3333/api/v1/drivers
+Content-Type: application/json
+
+{
+  "name": "Max Verstappen",
+  "number": 1,
+  "nationality": "Dutch",
+  "teamId": "invalid-team-id"
+}
+
+
+### Error - Create driver with invalid number
+### Deve retornar 400.
+POST http://localhost:3333/api/v1/drivers
+Content-Type: application/json
+
+{
+  "name": "Invalid Driver",
+  "number": 100,
+  "nationality": "Unknown",
+  "teamId": "COLE-O-ID-DA-EQUIPE-AQUI"
+}

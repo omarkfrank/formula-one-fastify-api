@@ -1,0 +1,505 @@
+{
+  "info": {
+    "_postman_id": "e67f79f3-d38f-47a0-88ff-8d47d8f38215",
+    "name": "Formula One Fastify API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "17708740"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Teams",
+      "item": [
+        {
+          "name": "Create Team",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Valida se a API retornou o status correto de criação.\r",
+                  "pm.test('Should create team with status 201', function () {\r",
+                  "  pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "// Converte o corpo da resposta JSON em objeto JavaScript.\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "// Valida se a resposta trouxe um id válido.\r",
+                  "pm.test('Should return a team id', function () {\r",
+                  "  pm.expect(response.id).to.be.a('string');\r",
+                  "});\r",
+                  "\r",
+                  "// Salva o id da equipe no Environment ativo.\r",
+                  "// Assim, outras requisições poderão usar {{teamId}}.\r",
+                  "pm.environment.set('teamId', response.id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"McLaren Formula 1 Team\",\r\n  \"country\": \"United Kingdom\",\r\n  \"engineSupplier\": \"Mercedes\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teams"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Teams",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teams"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Team By ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Valida se a busca por id retornou sucesso.\r",
+                  "pm.test('Should get team by id with status 200', function () {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "// Confirma que o id retornado é o mesmo salvo no Environment.\r",
+                  "pm.test('Should return the selected team', function () {\r",
+                  "  pm.expect(response.id).to.eql(pm.environment.get('teamId'));\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teams/{{teamId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teams",
+                "{{teamId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Drivers",
+      "item": [
+        {
+          "name": "Create Driver",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Valida se o piloto foi criado com sucesso.\r",
+                  "pm.test('Should create driver with status 201', function () {\r",
+                  "  pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "// Valida se a resposta trouxe id do piloto.\r",
+                  "pm.test('Should return a driver id', function () {\r",
+                  "  pm.expect(response.id).to.be.a('string');\r",
+                  "});\r",
+                  "\r",
+                  "// Garante que o piloto foi vinculado à equipe correta.\r",
+                  "pm.test('Should assign driver to selected team', function () {\r",
+                  "  pm.expect(response.teamId).to.eql(pm.environment.get('teamId'));\r",
+                  "});\r",
+                  "\r",
+                  "// Salva o id do piloto para requests futuras.\r",
+                  "pm.environment.set('driverId', response.id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Lando Norris\",\r\n  \"number\": 4,\r\n  \"nationality\": \"British\",\r\n  \"teamId\": \"{{teamId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/drivers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "drivers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Driver By ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Valida se a busca por piloto retornou sucesso.\r",
+                  "pm.test('Should get driver by id with status 200', function () {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "// Confirma que o piloto retornado é o mesmo salvo no Environment.\r",
+                  "pm.test('Should return the selected driver', function () {\r",
+                  "  pm.expect(response.id).to.eql(pm.environment.get('driverId'));\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/drivers/{{driverId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "drivers",
+                "{{driverId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Races",
+      "item": [
+        {
+          "name": "Create Race",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Valida se a corrida foi criada com sucesso.\r",
+                  "pm.test('Should create race with status 201', function () {\r",
+                  "  pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "// Valida se a resposta trouxe id da corrida.\r",
+                  "pm.test('Should return a race id', function () {\r",
+                  "  pm.expect(response.id).to.be.a('string');\r",
+                  "});\r",
+                  "\r",
+                  "// Salva o id da corrida para requests futuras.\r",
+                  "pm.environment.set('raceId', response.id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Brazilian Grand Prix\",\r\n  \"circuit\": \"Interlagos\",\r\n  \"country\": \"Brazil\",\r\n  \"season\": 2026,\r\n  \"round\": 21,\r\n  \"date\": \"2026-11-08T17:00:00.000Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/races",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "races"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Race By ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Valida se a busca por corrida retornou sucesso.\r",
+                  "pm.test('Should get race by id with status 200', function () {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "// Confirma que a corrida retornada é a mesma salva no Environment.\r",
+                  "pm.test('Should return the selected race', function () {\r",
+                  "  pm.expect(response.id).to.eql(pm.environment.get('raceId'));\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "URL: {{baseUrl}}/api/v1/races/{{raceId}}",
+              "host": [
+                "URL"
+              ],
+              "port": " {{baseUrl}}",
+              "path": [
+                "api",
+                "v1",
+                "races",
+                "{{raceId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Business Rules",
+      "item": [
+        {
+          "name": "Business Rules",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Duplicated Team",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Como a equipe McLaren já foi criada antes,\r",
+                  "// repetir o mesmo cadastro deve retornar conflito.\r",
+                  "pm.test('Should return 409 when team already exists', function () {\r",
+                  "  pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "// Valida o código de erro padronizado da nossa API.\r",
+                  "pm.test('Should return resource conflict code', function () {\r",
+                  "  pm.expect(response.code).to.eql('RESOURCE_CONFLICT');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teams"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Duplicated Race Round",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// A regra impede duas corridas com a mesma season + round.\r",
+                  "pm.test('Should return 409 when race already exists for season and round', function () {\r",
+                  "  pm.response.to.have.status(409);\r",
+                  "});\r",
+                  "\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test('Should return resource conflict code', function () {\r",
+                  "  pm.expect(response.code).to.eql('RESOURCE_CONFLICT');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/races",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "races"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Team For Driver",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Não é permitido criar piloto vinculado a uma equipe inexistente.\r",
+                  "pm.test('Should return 404 when team does not exist', function () {\r",
+                  "  pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test('Should return resource not found code', function () {\r",
+                  "  pm.expect(response.code).to.eql('RESOURCE_NOT_FOUND');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/drivers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "drivers"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

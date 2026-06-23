@@ -1,0 +1,41 @@
+{
+  "name": "formula-one-fastify-api",
+  "version": "1.0.0",
+  "description": "API RESTful de Fórmula 1 desenvolvida com Node.js, Fastify e arquitetura limpa.",
+  "main": "dist/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --import tsx --test tests/integration/api.integration.test.ts",
+    "dev:seed": "tsx watch src/server.seed.ts"
+  },
+  "keywords": [
+    "nodejs",
+    "fastify",
+    "typescript",
+    "api",
+    "rest",
+    "clean-architecture",
+    "formula-1"
+  ],
+  "author": "Mark Frank",
+  "license": "MIT",
+  "dependencies": {
+    "@fastify/swagger": "^9.7.0",
+    "@fastify/swagger-ui": "^6.0.0",
+    "fastify": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
